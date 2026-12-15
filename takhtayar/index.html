@@ -14,7 +14,7 @@
       <div class="top-actions">
         <button class="icon-btn" id="undoBtn" title="واگرد (Ctrl+Z)" aria-label="واگرد">↶</button>
         <button class="icon-btn" id="redoBtn" title="ازنو (Ctrl+Y)" aria-label="ازنو">↷</button>
-        <button class="top-btn" id="exportBtn">خروجی تصویر</button>
+        <button class="top-btn" id="clockBtn">زمان‌سنج</button><button class="top-btn" id="exportBtn">خروجی تصویر</button>
         <button class="top-btn primary" id="presentBtn">ارائهٔ تمام‌صفحه</button>
       </div>
     </header>
@@ -64,7 +64,7 @@
       <button data-model="protractor"><b>◠</b><span>نقاله</span><small>درجه‌بندی نیم‌دایره</small></button>
       <button data-model="setsquare"><b>◿</b><span>گونیا</span><small>۴۵ و ۳۰–۶۰ درجه</small></button>
       <button data-model="compass"><b>⌁</b><span>پرگار</span><small>رسم کمان و دایره</small></button>
-    </div></section><div class="toast" id="toast" role="status"></div>
+    </div></section><section class="clock-panel" id="clockPanel" aria-label="زمان‌سنج و کرنومتر"><header><div><strong>ابزار زمان</strong><small>مدیریت زمان فعالیت کلاسی</small></div><button id="closeClock" aria-label="بستن">×</button></header><div class="clock-grid"><article><h3>زمان‌سنج</h3><div class="clock-display" id="timerDisplay">۰۵:۰۰</div><label>مدت (دقیقه)<input id="timerMinutes" type="number" min="1" max="180" value="5"></label><div class="clock-actions"><button id="timerStart">شروع</button><button id="timerPause">توقف</button><button id="timerReset">بازنشانی</button></div></article><article><h3>کرنومتر</h3><div class="clock-display" id="stopwatchDisplay">۰۰:۰۰</div><div class="clock-actions"><button id="stopwatchStart">شروع</button><button id="stopwatchPause">توقف</button><button id="stopwatchReset">بازنشانی</button></div></article></div></section><div class="toast" id="toast" role="status"></div>
   </div>
   <script src="app.js"></script>
 </body>
