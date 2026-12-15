@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#102b2b"><meta name="description" content="تخته‌یار؛ تخته هوشمند تعاملی برای آموزش و کلاس درس">
+  <title>تخته‌یار | تخته هوشمند آموزشی</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">ت</div><div><strong>تخته‌یار</strong><small>فضای تعاملی آموزش</small></div></div>
+      <div class="doc-title"><span class="live-dot"></span><span id="saveState">ذخیره‌شده</span><span class="sep">/</span><span id="pageTitle">صفحهٔ ۱</span></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="undoBtn" title="واگرد (Ctrl+Z)" aria-label="واگرد">↶</button>
+        <button class="icon-btn" id="redoBtn" title="ازنو (Ctrl+Y)" aria-label="ازنو">↷</button>
+        <button class="top-btn" id="exportBtn">خروجی تصویر</button>
+        <button class="top-btn primary" id="presentBtn">ارائهٔ تمام‌صفحه</button>
+      </div>
+    </header>
+    <main class="workspace">
+      <aside class="toolrail" aria-label="ابزارهای تخته">
+        <div class="rail-label">ابزارها</div>
+        <button class="tool active" data-tool="select" title="انتخاب (V)"><span>↖</span><small>انتخاب</small></button>
+        <button class="tool" data-tool="pen" title="قلم (P)"><span>✎</span><small>قلم</small></button>
+        <button class="tool" data-tool="marker" title="ماژیک (M)"><span>▰</span><small>ماژیک</small></button>
+        <button class="tool" data-tool="eraser" title="پاک‌کن (E)"><span>◩</span><small>پاک‌کن</small></button>
+        <div class="rail-divider"></div>
+        <button class="tool" data-tool="line" title="خط"><span>／</span><small>خط</small></button>
+        <button class="tool" data-tool="rect" title="مستطیل"><span>□</span><small>مستطیل</small></button>
+        <button class="tool" data-tool="ellipse" title="بیضی"><span>○</span><small>بیضی</small></button>
+        <button class="tool" data-tool="text" title="متن (T)"><span>T</span><small>متن</small></button>
+        <div class="rail-spacer"></div>
+        <button class="tool" id="imageBtn" title="افزودن تصویر"><span>▧</span><small>تصویر</small></button>
+        <button class="tool" id="clearBtn" title="پاک‌کردن صفحه"><span>⌫</span><small>پاک‌کردن</small></button>
+        <input type="file" id="imageInput" accept="image/*" hidden>
+      </aside>
+      <section class="board-area">
+        <div class="board-toolbar">
+          <div class="toolbar-group"><span class="group-caption">رنگ</span><div class="swatches" id="swatches">
+            <button class="swatch chosen" data-color="#172b2b" style="--swatch:#172b2b" aria-label="ذغالی"></button><button class="swatch" data-color="#167c70" style="--swatch:#167c70" aria-label="سبزآبی"></button><button class="swatch" data-color="#2864c5" style="--swatch:#2864c5" aria-label="آبی"></button><button class="swatch" data-color="#d34e42" style="--swatch:#d34e42" aria-label="قرمز"></button><button class="swatch" data-color="#e4a52c" style="--swatch:#e4a52c" aria-label="زرد"></button><button class="swatch" data-color="#7b59b4" style="--swatch:#7b59b4" aria-label="بنفش"></button>
+            <input type="color" id="customColor" value="#172b2b" title="رنگ دلخواه">
+          </div></div>
+          <div class="toolbar-group"><span class="group-caption">ضخامت</span><input type="range" id="sizeRange" min="1" max="28" value="4"><output id="sizeValue">۴</output></div>
+          <div class="toolbar-group"><span class="group-caption">پس‌زمینه</span><select id="backgroundSelect"><option value="plain">سفید</option><option value="grid">شبکه‌ای</option><option value="dots">نقطه‌ای</option><option value="lines">خط‌دار</option><option value="dark">تختهٔ تیره</option></select></div>
+          <div class="toolbar-group zoom-group"><button class="mini-btn" id="zoomOut">−</button><span id="zoomValue">۱۰۰٪</span><button class="mini-btn" id="zoomIn">+</button><button class="mini-btn" id="fitBtn" title="نمایش کامل">⌗</button></div>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap"><div class="paper" id="paper"><canvas id="board" aria-label="بوم ترسیم تخته‌یار"></canvas><div class="empty-hint" id="emptyHint"><div class="hint-icon">✦</div><strong>فضای یادگیری آماده است</strong><span>از نوار ابزار، قلم یا شکل موردنظر را انتخاب کنید.</span><kbd>برای شروع، روی تخته بکشید</kbd></div></div></div>
+        <footer class="statusbar"><span id="toolStatus">ابزار انتخاب فعال است</span><span>ذخیرهٔ خودکار روی همین دستگاه</span><span id="coords">—</span></footer>
+      </section>
+      <aside class="pages-panel"><div class="panel-head"><div><strong>صفحه‌ها</strong><small id="pageCount">۱ صفحه</small></div><button class="add-page" id="addPage" title="صفحهٔ جدید">＋</button></div><div class="page-list" id="pageList"></div><div class="panel-foot"><button id="duplicatePage">▣ تکثیر صفحه</button><button id="renamePage">✎ تغییر نام</button><button id="deletePage" class="danger">حذف صفحه</button></div></aside>
+    </main>
+    <div class="toast" id="toast" role="status"></div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
