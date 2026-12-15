@@ -29,8 +29,11 @@
         <button class="tool" data-tool="line" title="خط"><span>／</span><small>خط</small></button>
         <button class="tool" data-tool="rect" title="مستطیل"><span>□</span><small>مستطیل</small></button>
         <button class="tool" data-tool="ellipse" title="بیضی"><span>○</span><small>بیضی</small></button>
+        <button class="tool" data-tool="triangle" title="مثلث"><span>△</span><small>مثلث</small></button>
+        <button class="tool" data-tool="arrow" title="پیکان"><span>➜</span><small>پیکان</small></button>
         <button class="tool" data-tool="text" title="متن (T)"><span>T</span><small>متن</small></button>
         <div class="rail-spacer"></div>
+        <button class="tool" id="mathBtn" title="مدل‌ها و ابزارهای ریاضی"><span>∑</span><small>ریاضی</small></button>
         <button class="tool" id="imageBtn" title="افزودن تصویر"><span>▧</span><small>تصویر</small></button>
         <button class="tool" id="clearBtn" title="پاک‌کردن صفحه"><span>⌫</span><small>پاک‌کردن</small></button>
         <input type="file" id="imageInput" accept="image/*" hidden>
@@ -50,7 +53,16 @@
       </section>
       <aside class="pages-panel"><div class="panel-head"><div><strong>صفحه‌ها</strong><small id="pageCount">۱ صفحه</small></div><button class="add-page" id="addPage" title="صفحهٔ جدید">＋</button></div><div class="page-list" id="pageList"></div><div class="panel-foot"><button id="duplicatePage">▣ تکثیر صفحه</button><button id="renamePage">✎ تغییر نام</button><button id="deletePage" class="danger">حذف صفحه</button></div></aside>
     </main>
-    <div class="toast" id="toast" role="status"></div>
+    <section class="math-panel" id="mathPanel" aria-label="مدل‌ها و ابزارهای ریاضی"><header><div><strong>ابزارهای ریاضی و هندسه</strong><small>مدل آموزشی را به صفحه اضافه کنید</small></div><button id="closeMath" aria-label="بستن">×</button></header><div class="math-grid">
+      <button data-model="fractionbar"><b>▰</b><span>نوار کسر</span><small>نمایش صورت و مخرج</small></button>
+      <button data-model="fractioncircle"><b>◕</b><span>دایرهٔ کسری</span><small>تقسیم دایره به قسمت‌ها</small></button>
+      <button data-model="numberline"><b>↔</b><span>محور اعداد</span><small>بازه و گام دلخواه</small></button>
+      <button data-model="placevalue"><b>▦</b><span>ارزش مکانی</span><small>هزارگان تا یکان</small></button>
+      <button data-model="multarray"><b>⠿</b><span>آرایهٔ ضرب</span><small>ردیف و ستون نقطه‌ای</small></button>
+      <button data-model="coordgrid"><b>⌗</b><span>شبکهٔ مختصات</span><small>محورهای افقی و عمودی</small></button>
+      <button data-model="ruler"><b>▤</b><span>خط‌کش</span><small>تقسیم‌بندی آموزشی</small></button>
+      <button data-model="protractor"><b>◠</b><span>نقاله</span><small>درجه‌بندی نیم‌دایره</small></button>
+    </div></section><div class="toast" id="toast" role="status"></div>
   </div>
   <script src="app.js"></script>
 </body>
