@@ -12,3 +12,6 @@
 
 /* Learning tools */
 .template-list button#editLearningBtn{background:#eaf4ef;border-color:#cfe3d8;color:#175f52;font-weight:700}
+
+/* View navigation: transform remains centered; wheel zoom and Space+drag pan */
+.paper{transform-origin:center center;will-change:transform}.canvas-wrap{overscroll-behavior:contain;touch-action:pan-x pan-y}#board{touch-action:none}
